@@ -1,0 +1,34 @@
+services:
+
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: prueba
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    
+    # Este fragmento es utilizado para cambiar las variables de entorno del archivo .env automáticamente según la decision del desarrollador
+    environment:
+      DB_HOST: db
+      DB_USER: admin
+      DB_PASSWORD: admin
+      DB_NAME: prueba
+      DB_PORT: 5432    
+    
+    
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

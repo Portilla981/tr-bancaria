@@ -1,0 +1,15 @@
+# Variables de entorno
+.env
+
+# Ejecutables Go
+*.exe
+*.out
+
+# Archivos temporales
+*.log
+
+# Carpeta de compilación
+bin/
+
+# Archivos del sistema
+.vscode/
